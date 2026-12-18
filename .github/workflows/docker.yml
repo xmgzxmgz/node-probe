@@ -1,0 +1,20 @@
+name: docker
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and push to GHCR
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u xmgzxmgz --password-stdin
+          docker build -t ghcr.io/xmgzxmgz/node-probe:latest .
+          docker push ghcr.io/xmgzxmgz/node-probe:latest
