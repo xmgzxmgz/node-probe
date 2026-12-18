@@ -16,5 +16,5 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$TOKEN" | docker login ghcr.io -u xmgzxmgz --password-stdin
-          docker build -t ghcr.io/xmgzxmgz/node-probe:latest .
-          docker push ghcr.io/xmgzxmgz/node-probe:latest
+          docker build -t ghcr.io/xmgzxmgz/xmgz-node-probe:latest .
+          docker push ghcr.io/xmgzxmgz/xmgz-node-probe:latest
